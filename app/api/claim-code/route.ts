@@ -7,6 +7,10 @@ const CHAT_ID = process.env.TELEGRAM_CHAT_ID || "";
 // Force dynamic to avoid caching
 export const dynamic = "force-dynamic";
 
+// Promotion end timestamp: August 31, 2026, 23:59:59 (Indochina Time, UTC+7)
+const PROMO_END_DATE = new Date("2026-08-31T23:59:59+07:00").getTime();
+const IS_PROMOTION_ENDED = true; // Explicitly marked as ended
+
 // Per-user claim records, keyed by Telegram user id
 const COLLECTION_NAME = "promo_claims";
 // The pool of promotion codes, keyed by the code itself.
@@ -16,6 +20,7 @@ const CODES_COLLECTION = "promo_codes";
 type ClaimResult =
   | { status: "claimed"; code: string }
   | { status: "already"; code?: string }
+  | { status: "ended" }
   | { status: "soldOut" };
 
 async function sendTelegramNotification(
@@ -105,6 +110,10 @@ export async function POST(request: NextRequest) {
         return { status: "already", code: claimDoc.data()?.code };
       }
 
+      if (IS_PROMOTION_ENDED || Date.now() > PROMO_END_DATE) {
+        return { status: "ended" };
+      }
+
       const available = await tx.get(
         db.collection(CODES_COLLECTION).where("claimed", "==", false).limit(1)
       );
@@ -139,6 +148,13 @@ export async function POST(request: NextRequest) {
           code: result.code,
         },
         { status: 409 }
+      );
+    }
+
+    if (result.status === "ended") {
+      return Response.json(
+        { error: "The promotion has officially ended. Thank you for your interest!" },
+        { status: 410 }
       );
     }
 
