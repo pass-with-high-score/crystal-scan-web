@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://crystalscan.app'; // Replace with actual domain if known
+  const baseUrl = 'https://crystalscan.pwhs.app';
   
   return [
     {

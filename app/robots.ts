@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/private/',
     },
-    sitemap: 'https://crystalscan.app/sitemap.xml', // Replace with actual domain if known
+    sitemap: 'https://crystalscan.pwhs.app/sitemap.xml',
   };
 }

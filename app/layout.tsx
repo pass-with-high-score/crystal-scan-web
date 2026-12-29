@@ -13,15 +13,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Crystal Scan - Fast QR & Barcode Utility",
-  description: "Reliable QR and Barcode scanner with custom design tools for daily use. Experience precision with Crystal Scan.",
-  keywords: ["QR scanner", "Barcode scanner", "QR generator", "Crystal Scan", "Material You", "Android app"],
-  authors: [{ name: "Crystal Scan Team" }],
+  title: "QR Code Scanner - No Ads (Crystal Scan) | NQM Innovation Lab",
+  description: "Fast, 100% ad-free QR and Barcode scanner with custom design tools for daily use. Developed by NQM Innovation Lab.",
+  keywords: ["QR Code Scanner - No Ads", "QR scanner", "Barcode scanner", "QR generator", "Crystal Scan", "NQM Innovation Lab", "Material You", "Android app"],
+  authors: [{ name: "NQM Innovation Lab", url: "https://pwhs.app" }],
   openGraph: {
-    title: "Crystal Scan - Fast QR & Barcode Utility",
-    description: "Reliable QR and Barcode scanner with custom design tools for daily use.",
-    url: "https://crystalscan.app",
-    siteName: "Crystal Scan",
+    title: "QR Code Scanner - No Ads (Crystal Scan)",
+    description: "Fast, 100% ad-free QR and Barcode scanner with custom design tools for daily use. Developed by NQM Innovation Lab.",
+    url: "https://crystalscan.pwhs.app",
+    siteName: "Crystal Scan by NQM Innovation Lab",
     images: [
       {
         url: "/icon.png",

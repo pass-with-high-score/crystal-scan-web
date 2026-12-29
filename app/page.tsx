@@ -205,7 +205,7 @@ export default function Home() {
             <a href="mailto:nguyenquangminh570@gmail.com" className="hover:text-foreground transition-colors">Support</a>
           </div>
           <p className="text-sm text-zinc-400">
-            © 2026 Crystal Scan. All rights reserved.
+            © 2026 NQM Innovation Lab. All rights reserved.
           </p>
         </div>
       </footer>
